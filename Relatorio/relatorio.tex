@@ -66,6 +66,11 @@
 \usepackage{url}
 % ---
 \usepackage[export]{adjustbox}
+
+% Melhora a quebra de linhas em nomes longos e em itens de sumario.
+\emergencystretch=2em
+\setpnumwidth{2.5em}
+\setrmarg{2.5em}
 % Pacotes adicionais, usados no anexo do modelo de folha de identificação
 \usepackage{multicol}
 \usepackage{multirow}
@@ -728,12 +733,12 @@ Ademais, foi inserido o ``Módulo de entrada e saída'', usado para enviar os da
 
 A \autoref{tab:sinais_de_controle} abaixo apresenta quais são todos os sinais de controle utilizados e qual é o papel de cada um no circuito. Para a implementação, somente os sinais HLT, SinalMemória, RegULA, SD e TravaPC são binários, os demais são compostos por mais de um bit.
 
-\setlength{\tabcolsep}{10pt} % Define o tamanho das colunas
+\setlength{\tabcolsep}{6pt} % Define o tamanho das colunas
 \begin{table}[H]
 \centering
 \caption{Sinais de controle e suas funções}
 \label{tab:sinais_de_controle}
-\begin{tabular}{|c|l|}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{9.8cm}|}
 \hline
 \textbf{Nome} & \textbf{Função} \\
 \hline
@@ -747,19 +752,19 @@ SinalMuxPC & Define qual será o próximo valor do PC \\
 \hline
 SinalMuxE & Determina o dado para escrita \\
 \hline
-SinalMES & \makecell[l]{Indica se serão enviados dados para o display ou lido dados dos \\ switches} \\
+SinalMES & Indica se serão enviados dados para o display ou lidos dados dos switches \\
 \hline
 SinalMemória & Define quando será feita a escrita de dados na memória \\
 \hline
 SinalULA & Aponta a operação a ser feita pela ULA \\
 \hline
-RegULA &  \makecell[l]{Indica se o dado da segunda entrada da ULA virá de um registrador \\ ou imediato} \\
+RegULA & Indica se o dado da segunda entrada da ULA virá de um registrador ou de um imediato \\
 \hline
 SinalBanco & Estabelece se será feita uma escrita e/ou escrita especial \\
 \hline
 SD & Sinal de saída da ULA que indica se haverá desvio ou não \\
 \hline
-TravaPC & \makecell[l]{Sinal de saída do módulo de entrada e saída que impede o PC \\ de incrementar até um botão do FPGA ser apertado} \\
+TravaPC & Sinal de saída do módulo de entrada e saída que impede o PC de incrementar até um botão do FPGA ser apertado \\
 \hline
 \end{tabular}
 \vspace{-0.5em}
@@ -903,12 +908,12 @@ Além do mais, SD só é utilizado em operações de desvio condicional. Em oper
 
 O banco de registradores tem o papel de definir quais serão os registradores lidos e/ou escritos. Todas as entradas e saídas utilizadas estão presentes na \autoref{tab:IO-banco_registradores}.
 
-\setlength{\tabcolsep}{10pt} % Define o tamanho das colunas
+\setlength{\tabcolsep}{6pt} % Define o tamanho das colunas
 \begin{table}[H]
 \centering
 \caption{Entradas e saídas do módulo do banco de registradores}
 \label{tab:IO-banco_registradores}
-\begin{tabular}{|c|c|l|}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{8.2cm}|}
 \hline
 \multicolumn{3}{|c|}{\textbf{ENTRADAS}} \\
 \hline
@@ -1055,7 +1060,7 @@ Primeiramente, o valor da saída é atualizado somente na borda de descida do cl
 
 Além disso, a saída é dividida em dois campos: Opcode e Operandos. Isso é feito pois o Opcode será enviado diretamente para a unidade de controle, enquanto a saída com os operandos será enviada para o gerenciador de entrada.
 
-Ademais, as instruções são lidas de um arquivo chamado ``single\_port\_rom\_init.txt'', sendo assim, elas não são passadas diretamente pelo código em Verilog. Esse arquivo deve conter uma instrução por linha e todas as instruções devem ter 32 bits.
+Ademais, as instruções são lidas de um arquivo chamado \nolinkurl{single_port_rom_init.txt}, sendo assim, elas não são passadas diretamente pelo código em Verilog. Esse arquivo deve conter uma instrução por linha e todas as instruções devem ter 32 bits.
 
 Além disso, foi tomado o valor do Opcode no instante inicial como sendo 000001, de modo a garantir que não seja executada uma instrução inválida ao iniciar o processador. Esse Opcode em questão corresponde à instrução nop, portanto, nada será executado, apenas passará um ciclo de clock.
 
@@ -1063,7 +1068,7 @@ Além disso, foi tomado o valor do Opcode no instante inicial como sendo 000001,
 
 O módulo do PC controla o endereço da instrução a ser lida na memória de instruções. Para isso, ele atualiza o valor do PC de acordo com o novo valor que ele deve receber. Os sinais de entrada e saída estão presentes na \autoref{tab:IO_PC} abaixo.
 
-\setlength{\tabcolsep}{10pt} % Define o tamanho das colunas
+\setlength{\tabcolsep}{6pt} % Define o tamanho das colunas
 \begin{table}[H]
 \centering
 \caption{Entradas e saídas do módulo PC}
@@ -2604,7 +2609,7 @@ As operações possíveis nas quádruplas cobrem as principais construções da 
 \centering
 \caption{Tipos de quádrupla gerados pelo compilador}
 \label{tab:quad}
-\begin{tabular}{|l|l|}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{9.4cm}|}
 \hline
 \textbf{Categoria} & \textbf{Operações} \\
 \hline
@@ -2668,7 +2673,7 @@ Para alocar espaço em uma pilha, o ponteiro correspondente é decrementado com 
 
 Para tornar viável a implementação do sistema operacional foi necessário definir novos registradores para desempenharem funções específicas no processador. Além disso, de modo a aumentar o tempo de compilação, o número de registradores foi reduzido para 16. A \autoref{tab:registradores_so} apresenta o papel planejado para cada um dos registradores. Note que o registrador 8 deveria desempenhar o papel de fazer a comunicação entre o processo e o SO, porém ele não foi implementado no projeto.
 
-O banco com esses registradores é implementado no arquivo \texttt{Banco\_de\_Registradores.v}, enquanto a integração das conexões especiais de \textit{R9}, \textit{R10} e \textit{R11} com os demais módulos aparece em \texttt{Processador\_Completo.v}. As versões completas desses arquivos são apresentadas no \autoref{anexo:verilog_banco} e no \autoref{anexo:verilog_integracao}, respectivamente.
+O banco com esses registradores é implementado no arquivo \nolinkurl{Banco_de_Registradores.v}, enquanto a integração das conexões especiais de \textit{R9}, \textit{R10} e \textit{R11} com os demais módulos aparece em \nolinkurl{Processador_Completo.v}. As versões completas desses arquivos são apresentadas no \autoref{anexo:verilog_banco} e no \autoref{anexo:verilog_integracao}, respectivamente.
 
 \begin{table}[h!]
 \centering
@@ -2747,7 +2752,7 @@ Por fim, a função do compilador \textit{trocarDeContexto()} é responsável po
 
 Para implementar essas funcionalidades, foi necessário criar uma série de novas funções para o processador, sendo elas: \textit{bufBR}, para salvar a posição do programa no buffer do banco de registradores; \textit{bufPC}, para salvar a posição de \textit{R9} no buffer do Módulo de MUX do PC; \textit{aplBuf} para salvar o endereço de retorno do SO e aplicar os dois buffers ao mesmo tempo. Isso é explicado melhor na \autoref{sec:modulo_de_interrupcao}. Mais detalhes sobre essas funções está disponível na \autoref{sec:novas_instrucoes_processador}.
 
-Essas funções são implementadas nos sinais de controle da \texttt{Unidade\_de\_Controle.v}, no armazenamento especial do \texttt{Banco\_de\_Registradores.v}, no gerenciamento do endereço de retorno do \texttt{gerenciador\_de\_interrupcao.v}, no buffer do \texttt{Mux\_PC.v} e no controle da atualização do \texttt{PC.v}. Esses códigos estão anexados em \texttt{Verilog/}, nas seções indicadas no \autoref{anexo:verilog_so}.
+Essas funções são implementadas nos sinais de controle da \nolinkurl{Unidade_de_Controle.v}, no armazenamento especial do \nolinkurl{Banco_de_Registradores.v}, no gerenciamento do endereço de retorno do \nolinkurl{gerenciador_de_interrupcao.v}, no buffer do \nolinkurl{Mux_PC.v} e no controle da atualização do \nolinkurl{PC.v}. Esses códigos estão anexados em \nolinkurl{Verilog/}, nas seções indicadas no \autoref{anexo:verilog_so}.
 
 A instrução \textit{bufBR} é implementada realizando a leitura de um registrador, junto a um sinal de controle específico para SinalBanco, que faz com que o valor lido seja salvo diretamente no buffer, sem precisar passar por outros módulos do processador.
 
@@ -2856,7 +2861,7 @@ No processador foram criados dois módulos responsáveis por fazer o controle de
 
 Ambos os módulos continuamente leem o valor do registrador \textit{R10} para saberem qual a posição física em que o programa em execução está na memória e apartir disso, aplicam um deslocamento multiplicando o tamanho de cada programa pelo número da posição dele. Desse modo, os programas acessam uma posição física diferente da posição lógica do código e sem comprometer a execução dos demais programas. 
 
-Os códigos desses módulos de tradução dinâmica estão em \texttt{MADMI.v} e \texttt{MADMP.v}, anexados no \autoref{anexo:verilog_memorias}. Eles são utilizados por \texttt{Memoria\_Instrucoes.v} e \texttt{Memoria\_Principal.v}, respectivamente, cujas implementações também estão nesse anexo.
+Os códigos desses módulos de tradução dinâmica estão em \nolinkurl{MADMI.v} e \nolinkurl{MADMP.v}, anexados no \autoref{anexo:verilog_memorias}. Eles são utilizados por \nolinkurl{Memoria_Instrucoes.v} e \nolinkurl{Memoria_Principal.v}, respectivamente, cujas implementações também estão nesse anexo.
 
 No projeto foi determinado que o SO teria uma memória de instruções de 1024 posições, enquanto todos demais programas teriam 256. Para a memória principal todos os programas, incluindo o SO têm 256 posições.
 
