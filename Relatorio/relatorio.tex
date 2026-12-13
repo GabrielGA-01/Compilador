@@ -2671,7 +2671,7 @@ Para alocar espaço em uma pilha, o ponteiro correspondente é decrementado com 
 
 \section{Papel dos registradores}
 
-Para tornar viável a implementação do sistema operacional foi necessário definir novos registradores para desempenharem funções específicas no processador. Além disso, de modo a aumentar o tempo de compilação, o número de registradores foi reduzido para 16. A \autoref{tab:registradores_so} apresenta o papel planejado para cada um dos registradores. Note que o registrador 8 deveria desempenhar o papel de fazer a comunicação entre o processo e o SO, porém ele não foi implementado no projeto.
+Para tornar viável a implementação do sistema operacional foi necessário definir novos registradores para desempenharem funções específicas no processador. Além disso, de modo a diminuir o tempo de compilação, o número de registradores foi reduzido para 16. A \autoref{tab:registradores_so} apresenta o papel planejado para cada um dos registradores. Note que o registrador 8 deveria desempenhar o papel de fazer a comunicação entre o processo e o SO, porém ele não foi implementado no projeto.
 
 O banco com esses registradores é implementado no arquivo \nolinkurl{Banco_de_Registradores.v}, enquanto a integração das conexões especiais de \textit{R9}, \textit{R10} e \textit{R11} com os demais módulos aparece em \nolinkurl{Processador_Completo.v}. As versões completas desses arquivos são apresentadas no \autoref{anexo:verilog_banco} e no \autoref{anexo:verilog_integracao}, respectivamente.
 
@@ -2708,13 +2708,13 @@ O banco com esses registradores é implementado no arquivo \nolinkurl{Banco_de_R
 
 \subsection{Implementado no algoritmo do SO}
 
-Para o gerenciamento de processos, foi escolhido implementar um escalonador do tipo round-robin. A princípio, cada processo tem um quantum de 50 intruções, porém isso pode ser alterado pelo SO. Caso o não termine nesse tempo a execução retorna para o SO, que deixa esse processo esperando enquanto o próximo processo da fila é executado. 
+Para o gerenciamento de processos, foi escolhido implementar um escalonador do tipo round-robin. A princípio, cada processo tem um quantum de 50 instruções, porém isso pode ser alterado pelo SO. Caso o processo não termine nesse tempo a execução retorna para o SO, que deixa esse processo esperando enquanto o próximo processo da fila é executado. 
 
-A fila de processos foi implementada utilizando três vetores: um contendo o número do processo, outro contendo a posição do processo na memória e um terceiro contendo os índices dos programas que devem ser executados. Para determinar qual programa executar, obtém-se o valor da próxima posição do vetor com índices para executar e utiliando esse índice, determina o número e a posição do programa em questão. A cada vez que um programa termine ou acabe o quantum, a busca pelo próximo índice começa da posição seguinte do vetor de índices para execução. 
+A fila de processos foi implementada utilizando três vetores: um contendo o número do processo, outro contendo a posição do processo na memória e um terceiro contendo os índices dos programas que devem ser executados. Para determinar qual programa executar, obtém-se o valor da próxima posição do vetor com índices para executar e utilizando esse índice, determina o número e a posição do programa em questão. A cada vez que um programa termine ou acabe o quantum, a busca pelo próximo índice começa da posição seguinte do vetor de índices para execução. 
 
-No planejamento inicial, caso o processo fizesse uma operação de entrada e saída, ele deixararia de estar na fila de prontos e iria para a fila de E/S, conforme \autoref{sec:gerenciamento_de_entrada_e_saida}, porém isso não foi implementado na prática por limitação de tempo. Nesse caso, quando ocorre uma operação de entrada e saída, o processador fica parado até que o usuário confirme a leitura da saída ou forneça o valor para a entrada.
+No planejamento inicial, caso o processo fizesse uma operação de entrada e saída, ele deixaria de estar na fila de prontos e iria para a fila de E/S, conforme \autoref{sec:gerenciamento_de_entrada_e_saida}, porém isso não foi implementado na prática por limitação de tempo. Nesse caso, quando ocorre uma operação de entrada e saída, o processador fica parado até que o usuário confirme a leitura da saída ou forneça o valor para a entrada.
 
-Na implementação, o escalonador é acionado por padrão a cada 50 instruções executadas. Após isso, o processo que estava em execução passa a estar no final da fila, ou seja, serão executados todos os outros antes que ele seja executado de novo, e o próximo processo da fila é colocado em execução. Caso um processo termine a sua execução, a índice dele no vetor de índices passa a ter o valor -1, de modo que ele é removido da lista dos programas para ainda serem executados.
+Na implementação, o escalonador é acionado por padrão a cada 50 instruções executadas. Após isso, o processo que estava em execução passa a estar no final da fila, ou seja, serão executados todos os outros antes que ele seja executado de novo, e o próximo processo da fila é colocado em execução. Caso um processo termine a sua execução, o índice dele no vetor de índices passa a ter o valor -1, de modo que ele é removido da lista dos programas para ainda serem executados.
 
 A cada ciclo de execução dos processos o SO verifica se ainda há algum processo para ser executado no vetor de índices, de modo que, enquanto houver, ele busca pelo próximo processo e o coloca para ser executado.
 
@@ -2740,9 +2740,9 @@ Após identificar o índice que será executado, o SO segue os procedimentos des
 \end{tabularx}
 \end{table}
 
-Para fazer a primeira atividade da \autoref{tab:definir_programa}, é utilizada a função do compilador \textit{definirNumeroDoPrograma([numero])}, juntamente com o número do programa para ser executado. Essa instrução irá salvar o número do programa no registrador \textit{R11}. Em seguida é utilizada a instrução do compilador \textit{showLCD([número])}, juntamente com o número da mensagem correspondente à um programa em execução, conforme a \autoref{tab:mensagens do LCD}.
+Para fazer a primeira atividade da \autoref{tab:definir_programa}, é utilizada a função do compilador \textit{definirNumeroDoPrograma([numero])}, juntamente com o número do programa para ser executado. Essa instrução irá salvar o número do programa no registrador \textit{R11}. Em seguida é utilizada a instrução do compilador \textit{showLCD([número])}, juntamente com o número da mensagem correspondente a um programa em execução, conforme a \autoref{tab:mensagens do LCD}.
 
-O salvamento da posição do programa no buffer do bando de registradores é feito por meio da instrução do compilador \textit{definirPosicaoDoPrograma([numero])}, passando como número a posição do programa dentro da memória. Ela é responsável por salvar esse número passado como parâmetro no buffer do banco de registradores.
+O salvamento da posição do programa no buffer do banco de registradores é feito por meio da instrução do compilador \textit{definirPosicaoDoPrograma([numero])}, passando como número a posição do programa dentro da memória. Ela é responsável por salvar esse número passado como parâmetro no buffer do banco de registradores.
 
 Salvar e recuperar os valores dos registradores são operações feitas por outras duas funções especiais do compilador \textit{saveRegs()} e \textit{loadRegs()}. Elas são apresentadas mais detalhadamente na \autoref{sec:gerenciamento_memoria_implementado_no_algortimo_SO}.
 
@@ -2756,9 +2756,9 @@ Essas funções são implementadas nos sinais de controle da \nolinkurl{Unidade_
 
 A instrução \textit{bufBR} é implementada realizando a leitura de um registrador, junto a um sinal de controle específico para SinalBanco, que faz com que o valor lido seja salvo diretamente no buffer, sem precisar passar por outros módulos do processador.
 
-Explicando mais detalhadamente \textit{bufPC}, essa instrução passa dois valores para o Módulo de MUX do PC, sendo eles, o próximo valor do PC considerando um incremento simples, o valor de um registrador contendo o valor que se deseja armazenar no buffer e um SinalMuxPC específico para essa instrução. Isso é viável, pois essa instrução não será usada junto com a uma instrução de salto para registrador. Ademais, essa abordagem garente que o Módulo do PC continue utilizando o valor do SO até o último momento antes da troca de contexto. Outro detalhe é que ela foi implementada de modo genérico, de modo que qualquer registrador possa ser salvo no buffer do PC, não apenas o registrador \textit{R9}, por mais que sempre seja usado ele.
+Explicando mais detalhadamente \textit{bufPC}, essa instrução passa dois valores para o Módulo de MUX do PC, sendo eles, o próximo valor do PC considerando um incremento simples, o valor de um registrador contendo o valor que se deseja armazenar no buffer e um SinalMuxPC específico para essa instrução. Isso é viável, pois essa instrução não será usada junto com uma instrução de salto para registrador. Ademais, essa abordagem garante que o Módulo do PC continue utilizando o valor do SO até o último momento antes da troca de contexto. Outro detalhe é que ela foi implementada de modo genérico, de modo que qualquer registrador possa ser salvo no buffer do PC, não apenas o registrador \textit{R9}, por mais que sempre seja usado ele.
 
-O SO define o quantum de acordo com o modo de execução que o usuário escolher, sendo 50 para execução com preempção e para execução sem preempção é utilizando um quantum com o valor de $2^32$, o que é uma quantia extremamente maior do que qualquer programa que o projeto é capaz de executar. De toda forma, caso o quantum não seja suficiente, retornará para o SO e em sequência voltará para esse mesmo programa.
+O SO define o quantum de acordo com o modo de execução que o usuário escolher, sendo 50 para execução com preempção e para execução sem preempção é utilizado um quantum com o valor de $2^{32}$, o que é uma quantia extremamente maior do que qualquer programa que o projeto é capaz de executar. De toda forma, caso o quantum não seja suficiente, retornará para o SO e em sequência voltará para esse mesmo programa.
 
 Após o programa chegar ao fim ou acabar o quantum dele, o processador fará o retorno para a execução do SO automaticamente. Ao retornar, a memória de instruções estará no contexto do SO, bem como o PC estará na próxima posição que o SO iria executar. Todavia, a memória de instruções continuará no contexto do programa até o SO explicitamente voltar para a sua própria.
 
@@ -2770,7 +2770,7 @@ Quando o SO tiver os seus próprios registradores, ele utilizará a função do 
 \subsection{Módulo de interrupção}
 \label{sec:modulo_de_interrupcao}
 
-Foi criado um módulo chamado Módulo de Interrupção, resposável por fazer o retorno do programa em execução para o SO. Para isso, ele faz a contagem do quantum para os programas do usuário e verifica se o programa chegou ao fim. Caso ocorra um desses eventos, ele faz o retorno para o SO. A contagem do quantum não é feita quando o SO estiver em execução. As entradas e saídas desse módulo são apresentadas na \autoref{tab:IO_Interrupcao}.
+Foi criado um módulo chamado Módulo de Interrupção, responsável por fazer o retorno do programa em execução para o SO. Para isso, ele faz a contagem do quantum para os programas do usuário e verifica se o programa chegou ao fim. Caso ocorra um desses eventos, ele faz o retorno para o SO. A contagem do quantum não é feita quando o SO estiver em execução. As entradas e saídas desse módulo são apresentadas na \autoref{tab:IO_Interrupcao}.
 
 A implementação desse módulo está no arquivo \texttt{gerenciador\_de\_interrupcao.v}, cujo código completo é apresentado no \autoref{anexo:verilog_interrupcao}. A atualização do contador, a seleção do endereço de retorno e a atuação dos sinais \textit{RetornoSO}, \textit{atualizarR10}, \textit{atualizarR11} e \textit{salvarR9} são interligadas ao \texttt{PC.v} e ao \texttt{Banco\_de\_Registradores.v}, também anexados neste relatório.
 
@@ -2826,21 +2826,21 @@ Fonte: o Autor.
 \end{center}
 \end{table}
 
-Para definir o quantum é preciso utiliza a instrução do compilador \textit{definirQuantum([numero])}, juntamente com o número do novo valor do quantum. Por sua vez essa função utiliza a instrução do processador \textit{quant}. A \autoref{sec:novas_instrucoes_processador} traz mais detalhes sobre a classificação formal dessas instruções.
+Para definir o quantum é preciso utilizar a instrução do compilador \textit{definirQuantum([numero])}, juntamente com o número do novo valor do quantum. Por sua vez essa função utiliza a instrução do processador \textit{quant}. A \autoref{sec:novas_instrucoes_processador} traz mais detalhes sobre a classificação formal dessas instruções.
 
 \textit{TravaPC} e \textit{inReg10} são utilizados respectivamente para determinar se o programa de fato está avançando e se é um programa de usuário, o que são os dois casos nos quais o quantum é contado.
 
 Além do mais, o valor da saída do módulo \textit{RetornoSO} fica em dois estados principais: assume -1 enquanto o sistema operacional está em execução e assume o valor do endereço de retorno do SO quando for necessário fazer o retorno para o SO.
 
-Sendo assim, o valor lido pelo Módulo de Acesso à Memória de Instruções, apresentado na seção \autoref{sec:Modulos_de_acesso_a_memoria}, para o endereço de retorno do SO é constantemente -1, com exceção do momento no qual ele deve fazer o salto para retornar ao SO.
+Sendo assim, o valor lido pelo Módulo de Acesso à Memória de Instruções, apresentado na \autoref{sec:Modulos_de_acesso_a_memoria}, para o endereço de retorno do SO é constantemente -1, com exceção do momento no qual ele deve fazer o salto para retornar ao SO.
 
-Além disso, ao mesmo tempo que atribui o endereço de retorno para a variável \textit{RetornoSO}, também faz \textit{atualizarR10} ficar com o valor um, para que no banco de registradores o valor do registrador \textit{R10} (posição do programa em execução) seja alterado para zero, de modo que o Módulo de Acesso à Memória de Instruções acesse o endereço de retorno do SO e usando a posição da memória em que o SO está de fato.
+Além disso, ao mesmo tempo que atribui o endereço de retorno para a variável \textit{RetornoSO}, também faz \textit{atualizarR10} ficar com o valor um, para que no banco de registradores o valor do registrador \textit{R10} (posição do programa em execução) seja alterado para zero, de modo que o Módulo de Acesso à Memória de Instruções acesse o endereço de retorno do SO e use a posição da memória em que o SO está de fato.
 
 Já com o caso de \textit{atualizarR11} também é escrito o valor zero no registrador \textit{R11} (registrador com o número do programa), porém somente quando o programa chegou ao fim.
 
 A variável \textit{salvarR9} também faz esse controle de salvar um novo valor ou não em \textit{R9} (próximo endereço do programa), porém, nesse caso, o valor que será salvo será o valor passado por meio de \textit{enderecoR9} para o banco de registradores e não por uma constante.
 
-Outra mudança necessária foi na operação \textit{HALT}, que ao invés de parar o processador, é utilizado pelo Módulo de Interrupção. Quando ele assume o valor um, esse módulo imediatamente realiza o retorno para o SO caso seja possivel, ou caso contrárico aciona o sinal de \textit{panic}, que aciona uma mensagem de erro fatal e para o processador. 
+Outra mudança necessária foi na operação \textit{HALT}, que ao invés de parar o processador, é utilizada pelo Módulo de Interrupção. Quando ele assume o valor um, esse módulo imediatamente realiza o retorno para o SO caso seja possível, ou caso contrário aciona o sinal de \textit{panic}, que aciona uma mensagem de erro fatal e para o processador. 
 
 \section{Gerenciamento de memória}
 
@@ -2857,20 +2857,20 @@ Para implementar essas funções são utilizadas as instruções do processador 
 
 \subsection{Módulos de acesso à memória}
 \label{sec:Modulos_de_acesso_a_memoria}
-No processador foram criados dois módulos responsáveis por fazer o controle de qual a posição real que deve ser acessada na memória de instruções e na memória principal. Esses módulos são o Módulo de Acesso Dinâmico à Memória de Isntruções(MADMI) e o Módulo de Acesso Dinâmico à Memória Principal (MADMP).
+No processador foram criados dois módulos responsáveis por fazer o controle de qual a posição real que deve ser acessada na memória de instruções e na memória principal. Esses módulos são o Módulo de Acesso Dinâmico à Memória de Instruções (MADMI) e o Módulo de Acesso Dinâmico à Memória Principal (MADMP).
 
-Ambos os módulos continuamente leem o valor do registrador \textit{R10} para saberem qual a posição física em que o programa em execução está na memória e apartir disso, aplicam um deslocamento multiplicando o tamanho de cada programa pelo número da posição dele. Desse modo, os programas acessam uma posição física diferente da posição lógica do código e sem comprometer a execução dos demais programas. 
+Ambos os módulos continuamente leem o valor do registrador \textit{R10} para saberem qual a posição física em que o programa em execução está na memória e a partir disso, aplicam um deslocamento multiplicando o tamanho de cada programa pelo número da posição dele. Desse modo, os programas acessam uma posição física diferente da posição lógica do código e sem comprometer a execução dos demais programas. 
 
 Os códigos desses módulos de tradução dinâmica estão em \nolinkurl{MADMI.v} e \nolinkurl{MADMP.v}, anexados no \autoref{anexo:verilog_memorias}. Eles são utilizados por \nolinkurl{Memoria_Instrucoes.v} e \nolinkurl{Memoria_Principal.v}, respectivamente, cujas implementações também estão nesse anexo.
 
-No projeto foi determinado que o SO teria uma memória de instruções de 1024 posições, enquanto todos demais programas teriam 256. Para a memória principal todos os programas, incluindo o SO têm 256 posições.
+No projeto foi determinado que o SO teria uma memória de instruções de 1024 posições, enquanto todos demais programas teriam 256. Para a memória principal todos os programas, incluindo o SO, têm 256 posições.
 
-Além disso, o MADMI tem quatro entradas a mais, o sinal de recomeçar a execução do programa, o endereço para fazer o retorno para o programa do SO, o valor do buffer do banco de registradores e o valor para a escrita de um novo programa(esse último não foi implementado). Além de uma saída a mais, responsável por enviar o valor para ser escrita na memória de instruções (não foi implementada). A \autoref{tab:IO_MADMI} e a \autoref{tab:IO_MADMP} apresentam, respectivamente as entradas e saídas para o MADMI e o MADMP.
+Além disso, o MADMI tem quatro entradas a mais, o sinal de recomeçar a execução do programa, o endereço para fazer o retorno para o programa do SO, o valor do buffer do banco de registradores e o valor para a escrita de um novo programa (esse último não foi implementado), além de uma saída a mais, responsável por enviar o valor para ser escrita na memória de instruções (não foi implementada). A \autoref{tab:IO_MADMI} e a \autoref{tab:IO_MADMP} apresentam, respectivamente as entradas e saídas para o MADMI e o MADMP.
 
 \setlength{\tabcolsep}{10pt} % Define o tamanho das colunas
 \begin{table}[H]
 \centering
-\caption{Entradas e saídas dos módulos MADMI}
+\caption{Entradas e saídas do módulo MADMI}
 \label{tab:IO_MADMI}
 \begin{tabular}{|c|c|l|}
 \hline
@@ -2890,6 +2890,8 @@ buffer & 32 & Buffer do banco de registradores \\
 \hline
 Switches & 32 & Linha do novo programa sendo escrito \\
 \hline
+\multicolumn{3}{|c|}{\textbf{SAÍDAS}} \\
+\hline
 \textbf{Sinal} & \textbf{Nº bits} & \textbf{Descrição} \\
 \hline
 EnderecoReal & 32 & Endereço real na memória \\
@@ -2908,7 +2910,7 @@ Fonte: o Autor.
 \setlength{\tabcolsep}{10pt} % Define o tamanho das colunas
 \begin{table}[H]
 \centering
-\caption{Entradas e saídas dos módulos MADMP}
+\caption{Entradas e saídas do módulo MADMP}
 \label{tab:IO_MADMP}
 \begin{tabular}{|c|c|l|}
 \hline
@@ -2919,6 +2921,8 @@ Fonte: o Autor.
 EnderecoVirtual & 32 & Endereço fornecido pelo programa \\
 \hline
 R10 & 32 & Posição do programa dentro da memória \\
+\hline
+\multicolumn{3}{|c|}{\textbf{SAÍDAS}} \\
 \hline
 \textbf{Sinal} & \textbf{Nº bits} & \textbf{Descrição} \\
 \hline
@@ -2935,7 +2939,7 @@ Fonte: o Autor.
 
 \subsection{Renomeação e deleção de arquivo - Implementado}
 
-Para fazer operações com arquivos, será usado a interface do sistema operacional mostrada na \autoref{tab:mensagens do LCD}. A exclusão de um arquivo impede a escolha dele para ser executado posteriormente. A edição de um arquivo mudará o nome dele, podendo atribuir outro número que não esteja sendo usado. Todas essas alterações foram feitas diretamente utilizando variáveis do sistema operacional e não com um sistema de tabela de arquivos.
+Para fazer operações com arquivos, será usada a interface do sistema operacional mostrada na \autoref{tab:mensagens do LCD}. A exclusão de um arquivo impede a escolha dele para ser executado posteriormente. A edição de um arquivo mudará o nome dele, podendo atribuir outro número que não esteja sendo usado. Todas essas alterações foram feitas diretamente utilizando variáveis do sistema operacional e não com um sistema de tabela de arquivos.
 
 \subsection{Planejamento de criação de arquivo - Não implementado}
 Não foi implementado um mecanismo para criação de arquivos, porém a seguir está o planejamento que havia sido realizado para o desenvolvimento dessa etapa.
@@ -2952,7 +2956,7 @@ Enquanto esse processo de escrita ocorresse, o MADMI garantiria que o PC permane
 \label{sec:gerenciamento_de_entrada_e_saida}
 \subsection{Implementado no algoritmo SO}
 
-O controle de entrada e saída não foi implementado, porém essa seção apresenta o planejamento de como ele foi pensando caso fosse desenvolvido.
+O controle de entrada e saída não foi implementado, porém essa seção apresenta o planejamento de como ele foi pensado caso fosse desenvolvido.
 
 Mantenha o texto, apenas altere os verbos para ider ideia de futuro do pretérito, que isso *poderia* ter sido feito dessa forma, porque não foi feito na prática, apenas planejado
 
@@ -2977,7 +2981,7 @@ Caso o SO voltasse a executar e o valor do registrador \textit{R8} fosse -2, ent
 \section{Novas instruções do processador}
 \label{sec:novas_instrucoes_processador}
 
-Novas instruções foram apresentadas nas seções anteriores, essa seção busca apresentar de modo formal a operação que cada uma delas realiza, o Opcode que receberam e em qual formato de instruções elas estão. A \autoref{tab:opcode_instrucoes_SO} apresenta o Opcode das novas instruções do processador. As que possuem a indição ``(N)'' não foram implementadas, mas estão apresentadas para justificar a ordem dos Opcodes. Para o caso de \textit{retSO}, ela foi incorporada a \textit{aplBuf}.
+Novas instruções foram apresentadas nas seções anteriores, essa seção busca apresentar de modo formal a operação que cada uma delas realiza, o Opcode que receberam e em qual formato de instruções elas estão. A \autoref{tab:opcode_instrucoes_SO} apresenta o Opcode das novas instruções do processador. As que possuem a indicação ``(N)'' não foram implementadas, mas estão apresentadas para justificar a ordem dos Opcodes. Para o caso de \textit{retSO}, ela foi incorporada a \textit{aplBuf}.
 
 O reconhecimento dos novos Opcodes e a atribuição dos sinais de controle correspondentes são implementados em \texttt{Unidade\_de\_Controle.v}. A decodificação dos operandos está em \texttt{Gerenciador\_de\_Entrada.v}; os resultados dessas novas operações passam pelos módulos de multiplexação \texttt{Mux\_PC.v}, \texttt{Mux\_Escrita.v}, \texttt{Mux\_Escrita\_Especial.v} e \texttt{Mux2.v}. Os arquivos correspondentes estão anexados no \autoref{anexo:verilog_controle} e no \autoref{anexo:verilog_datapath}.
 
@@ -3003,7 +3007,7 @@ Fonte: o Autor.
 \end{center}
 \end{table}
 
-A \autoref{tab:instrucoes_processador_so} apresenta as novas instruções, o formato e as operações realiazadas. Nele, \textit{'PC-'} faz referência ao Módulo do PC, \textit{'MI-'} ao Módulo de Interrupção, \textit{'BR-'} ao Banco de Registradores. A mensagem do LCD faz referência à \autoref{tab:mensagens do LCD}. A forma da instrução de cada formato está na \autoref{tab:formatos_instrucoes}. As que possuem a indição ``(N)'' não foram implementadas.
+A \autoref{tab:instrucoes_processador_so} apresenta as novas instruções, o formato e as operações realizadas. Nele, \textit{'PC-'} faz referência ao Módulo do PC, \textit{'MI-'} ao Módulo de Interrupção, \textit{'BR-'} ao Banco de Registradores. A mensagem do LCD faz referência à \autoref{tab:mensagens do LCD}. A forma da instrução de cada formato está na \autoref{tab:formatos_instrucoes}. As que possuem a indicação ``(N)'' não foram implementadas.
 
 \setlength{\tabcolsep}{10pt}
 \begin{table}[H]
@@ -3016,7 +3020,7 @@ Instrução & Operação\\
 \hline
 \multicolumn{2}{|c|}{Formato 3} \\
 \hline
-disp & Diplay-LCD <= Mensagem[RS][RT] \\
+disp & Display-LCD <= Mensagem[RS][RT] \\
 \hline
 \multicolumn{2}{|c|}{Formato 5} \\
 \hline
@@ -3040,7 +3044,7 @@ retSO (N) & MI-RetornoSO <= RS \\
 \end{center}
 \end{table}
 
-A \autoref{fig:cmdados-SO} apresenta os novos caminhos de dados considerando a criação de nóvos módulos e alteração de variáveis de sinais. Está de vermelho os caminhos planejados, mas que não foram implementados para a criação de arquivos.
+A \autoref{fig:cmdados-SO} apresenta os novos caminhos de dados considerando a criação de novos módulos e alteração de variáveis de sinais. Estão em vermelho os caminhos planejados, mas que não foram implementados para a criação de arquivos.
 
 \begin{figure}[H]
   \centering
@@ -3077,11 +3081,11 @@ O controle do display LCD é feito exclusivamente pelo sistema operacional, de m
 \hline
 5 & Input P[número] & Programa esperando input \\
 \hline
-6 & Output P[número] & Programa esperando input \\
+6 & Output P[número] & Programa esperando output \\
 \hline
 7 & Esperando & Não há programas prontos \\
 \hline
-8 & P[número] não econtrado & Sem deleção/execução \\
+8 & P[número] não encontrado & Sem deleção/execução \\
 \hline
 9 & P[número] já existe & Caso dois nomes iguais \\
 \hline
@@ -3154,7 +3158,7 @@ ResetBtn & 1 & \\
 \hline
 \textbf{Sinal} & \textbf{Nº bits} & \textbf{Descrição} \\
 \hline
-Switches\_OUT & 32 & Valor dos switches extendido \\
+Switches\_OUT & 32 & Valor dos switches estendido \\
 \hline
 TravaPC & 1 & Sinal que impede o PC de atualizar \\
 \hline
@@ -3187,23 +3191,23 @@ Link para o vídeo com o SO funcionando: \href{https://drive.google.com/file/d/1
 
 % CONSIDERAÇÕES FINAIS
 \chapter{Conclusão}
-Foram apresentadas quatro tipos de gerenciamento: processos; memória; arquivo; e entrada e saída. Para cada um deles foi apontada a fundamentação teórica e mudanças que foram implementadas ou ao menos planejadas para o funcionamento deles com o processador e o compilador oriundo de projetos anteriores.
+Foram apresentados quatro tipos de gerenciamento: processos; memória; arquivo; e entrada e saída. Para cada um deles foi apontada a fundamentação teórica e mudanças que foram implementadas ou ao menos planejadas para o funcionamento deles com o processador e o compilador oriundo de projetos anteriores.
 
-Ao final o sistema operacional foi capaz de atender aos objetivos centrais e de coordenar a execução de outros programas de forma concorrente, garantindo o correto acesso as memórias de instruções e de dados sem haver conflitos. Além de fornecer formas básicas de editar o nome e deletar os programas e mensagens visuais por meio do display LCD.
+Ao final o sistema operacional foi capaz de atender aos objetivos centrais e de coordenar a execução de outros programas de forma concorrente, garantindo o correto acesso às memórias de instruções e de dados sem haver conflitos, além de fornecer formas básicas de editar o nome e deletar os programas e mensagens visuais por meio do display LCD.
 
 \section{Dificuldades Encontradas}
-Um desafio encontrado foi fazer o planjamento detalhado de quais módulos do processador serão alterados e quais precisam ser criados para implementar todas as novas funcionalidades simultaneamente, bem como os novos caminhos de dados para isso.
+Um desafio encontrado foi fazer o planejamento detalhado de quais módulos do processador serão alterados e quais precisam ser criados para implementar todas as novas funcionalidades simultaneamente, bem como os novos caminhos de dados para isso.
 
-Além disso, outro desafio é analisar de forma crítica se o que está sendo planejado está correto e é viável de ser feito, tomando cuidado para não propor propostas falhas e acarretar em mais trabalho futuramente.
+Além disso, outro desafio é analisar de forma crítica se o que está sendo planejado está correto e é viável de ser feito, tomando cuidado para não propor propostas falhas e acarretar mais trabalho futuramente.
 
-Além do mais, algumas ideias iniciais tiveram que ser alteradas para serem implementadas, porque mesmo após planejar havia detalhes que ficaram de fora, como por exemplo como seria feito o salvamento dos retorno do programa e do SO e que foram planejados posteriormente.
+Além do mais, algumas ideias iniciais tiveram que ser alteradas para serem implementadas, porque mesmo após planejar havia detalhes que ficaram de fora, como, por exemplo, como seria feito o salvamento dos retornos do programa e do SO e que foram planejados posteriormente.
 
 \section{Trabalhos Futuros}
 No processador, muitas melhorias poderiam ser feitas, incluindo: uma melhor organização do caminho de dados, que poderia ser mais simples e direto; ao invés de escrever em dois registradores ao mesmo tempo no banco, transformar os registradores especiais em buffers que ficariam dentro do módulo onde são usados.
 
 No compilador seria interessante aplicar otimizações ao código gerado, de modo a reduzir a quantidade de instruções produzidas, além de aprimorar a alocação de registradores e o controle dos valores temporários. Também seria possível melhorar as mensagens de erro apresentadas ao usuário.
 
-Para o sistema operacional seria interessante fazer a implementação da criação de arquivos e a chamade de sistema ao SO para operações de entrada e saída. Além disso, é possível adicionar uma simulação do disco, de modo que os programas não começem diretamente na memória principal, bem como a BIOS para trazer o sistema operacional pela primeira vez para a memória principal. Ademais, ainda seria possível implementar a segmentação da memória principal, de modo que os códigos só utilizassem o espaço que de fato precissam, além de uma tabela de arquivos para poder utilizar o botão de reset sem perder as mudanças de nome e deleção que foram feitas.
+Para o sistema operacional seria interessante fazer a implementação da criação de arquivos e a chamada de sistema ao SO para operações de entrada e saída. Além disso, é possível adicionar uma simulação do disco, de modo que os programas não comecem diretamente na memória principal, bem como a BIOS para trazer o sistema operacional pela primeira vez para a memória principal. Ademais, ainda seria possível implementar a segmentação da memória principal, de modo que os códigos só utilizassem o espaço que de fato precisam, além de uma tabela de arquivos para poder utilizar o botão de reset sem perder as mudanças de nome e deleção que foram feitas.
 % ---
 % Finaliza a parte no bookmark do PDF
 % para que se inicie o bookmark na raiz
