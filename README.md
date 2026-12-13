@@ -73,6 +73,15 @@ Compilador/output/Codigos_SO/all_codes_binary.txt
 
 Esse arquivo reúne os programas na ordem numérica e pode ser usado como entrada da memória de instruções.
 
+## Relatório final
+
+O relatório final do projeto está disponível no diretório raiz: [Relatório_Versão_Final.pdf](Relat%C3%B3rio_Vers%C3%A3o_Final.pdf).
+
+## Vídeos
+
+- [Demonstração do Sistema Operacional](https://drive.google.com/file/d/1I6aFe0PVtQnAzAW_WOulWe5SAWyxKTpI/view?usp=sharing)
+- [Vídeo explicativo do Sistema Operacional e do caminho de dados](https://drive.google.com/file/d/1g8Jon1ILYdYn9W9FbhIKhuAqFDiHirTH/view?usp=sharing)
+
 ## Executar com o processador
 
 1. Compile o sistema operacional e os programas com `compilar_codigos_so.sh`.
