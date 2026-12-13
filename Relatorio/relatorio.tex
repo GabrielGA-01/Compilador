@@ -139,6 +139,34 @@
     {Â}{{\^A}}1 {Ê}{{\^E}}1 {Ô}{{\^O}}1 {Ã}{{\~A}}1 {Õ}{{\~O}}1 {Ç}{{\c C}}1,
 }
 
+% Versao C- dos programas do sistema operacional
+\lstdefinestyle{estiloCMinus}{
+  language=C,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{blue},
+  stringstyle=\color{verde},
+  commentstyle=\color{gray},
+  morekeywords={input,output,showLCD,definirNumeroDoPrograma,definirPosicaoDoPrograma,
+                atualizarMADMP,trocarDeContexto,saveRegs,loadRegs,lerReg,
+                definirQuantum,bufBR,bufPC,aplBuf,updmadmp},
+  extendedchars=true,
+  showspaces=false,
+  showstringspaces=false,
+  numbers=left,
+  numberstyle=\tiny,
+  breaklines=true,
+  backgroundcolor=\color{green!10},
+  breakautoindent=true,
+  captionpos=b,
+  xleftmargin=0pt,
+  literate=%
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    {à}{{\`a}}1 {â}{{\^a}}1 {ê}{{\^e}}1 {ô}{{\^o}}1
+    {ã}{{\~a}}1 {õ}{{\~o}}1 {ç}{{\c c}}1
+    {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+    {Â}{{\^A}}1 {Ê}{{\^E}}1 {Ô}{{\^O}}1 {Ã}{{\~A}}1 {Õ}{{\~O}}1 {Ç}{{\c C}}1,
+}
+
 % Estilo para saidas textuais: codigo intermediario, assembly e binario
 \lstdefinestyle{estiloTexto}{
   basicstyle=\ttfamily\scriptsize,
@@ -2675,6 +2703,8 @@ Para tornar viável a implementação do sistema operacional foi necessário def
 
 O banco com esses registradores é implementado no arquivo \nolinkurl{Banco_de_Registradores.v}, enquanto a integração das conexões especiais de \textit{R9}, \textit{R10} e \textit{R11} com os demais módulos aparece em \nolinkurl{Processador_Completo.v}. As versões completas desses arquivos são apresentadas no \autoref{anexo:verilog_banco} e no \autoref{anexo:verilog_integracao}, respectivamente.
 
+O código-fonte do sistema operacional e dos programas executados pelo processador estão disponíveis no \autoref{anexo:codigos_so}. Esses códigos foram escritos na linguagem C- utilizada pelo compilador desenvolvido neste projeto e foram convertidos em código intermediário, assembly e binário antes da execução no processador.
+
 \begin{table}[h!]
 \centering
 \caption{Papel planejado de cada um dos registradores}
@@ -3187,7 +3217,11 @@ Fonte: o Autor.
 
 \chapter{Resultados}
 
-Link para o vídeo com o SO funcionando: \href{https://drive.google.com/file/d/1I6aFe0PVtQnAzAW_WOulWe5SAWyxKTpI/view?usp=sharing}{Demonstração do Sistema Operacional}.
+Para visualizar o funcionamento do SO foi feito um vídeo que pode ser acesso em: \href{https://drive.google.com/file/d/1I6aFe0PVtQnAzAW_WOulWe5SAWyxKTpI/view?usp=sharing}{Demonstração do Sistema Operacional}. Além disso, também foi feito um vídeo explicativo do código do SO, bem como do caminho de dados que pode ser visto em: \href{https://drive.google.com/file/d/1g8Jon1ILYdYn9W9FbhIKhuAqFDiHirTH/view?usp=sharing}{Vídeo explicativo do Sistema Operacional}.
+
+Os códigos desenvolvidos podem ser observados no \autoref{anexo:codigos_so}. Nesse anexo estão a versão em C- do sistema operacional (\autoref{cod:anexo_so}) e as versões em C- dos dez programas executáveis (\autoref{cod:anexo_prog_sort} a \autoref{cod:anexo_prog_collatz}).
+
+O projeto completo está disponível no \href{https://github.com/GabrielGA-01/Compilador/tree/gabriel}{repositório GitHub do projeto}, na \textbf{branch \texttt{gabriel}}.
 
 % CONSIDERAÇÕES FINAIS
 \chapter{Conclusão}
@@ -3299,6 +3333,42 @@ Para o sistema operacional seria interessante fazer a implementação da criaç�
 
 \section{Módulo de entrada e saída}
 \lstinputlisting[language=Verilog, caption={\texttt{Modulo\_Entrada\_Saida.v}}, label={cod:anexo_io}]{../Verilog/Modulo_Entrada_E_Saida.v}
+
+\chapter{Versões em C- do sistema operacional e dos programas}
+\label{anexo:codigos_so}
+
+\section{Sistema operacional}
+\lstinputlisting[style=estiloCMinus, caption={Versão em C- do sistema operacional (\texttt{code0\_so.txt})}, label={cod:anexo_so}]{../Compilador/output/Codigos_SO/code0_so/code0_so.txt}
+
+\section{Ordenação}
+\lstinputlisting[style=estiloCMinus, caption={Versão em C- do programa de ordenação (\texttt{code1\_sort.txt})}, label={cod:anexo_prog_sort}]{../Compilador/output/Codigos_SO/code1_sort/code1_sort.txt}
+
+\section{Máximo divisor comum}
+\lstinputlisting[style=estiloCMinus, caption={Versão em C- do programa de máximo divisor comum (\texttt{code2\_gcd.txt})}, label={cod:anexo_prog_gcd}]{../Compilador/output/Codigos_SO/code2_gcd/code2_gcd.txt}
+
+\section{Fatorial}
+\lstinputlisting[style=estiloCMinus, caption={Versão em C- do programa de fatorial (\texttt{code3\_fatorial.txt})}, label={cod:anexo_prog_fatorial}]{../Compilador/output/Codigos_SO/code3_fatorial/code3_fatorial.txt}
+
+\section{Calculadora}
+\lstinputlisting[style=estiloCMinus, caption={Versão em C- do programa calculadora (\texttt{code4\_calculator.txt})}, label={cod:anexo_prog_calculator}]{../Compilador/output/Codigos_SO/code4_calculator/code4_calculator.txt}
+
+\section{Validador de sequência}
+\lstinputlisting[style=estiloCMinus, caption={Versão em C- do validador de sequência (\texttt{code5\_sequence\_validator.txt})}, label={cod:anexo_prog_sequence}]{../Compilador/output/Codigos_SO/code5_sequence_validator/code5_sequence_validator.txt}
+
+\section{Busca de valor}
+\lstinputlisting[style=estiloCMinus, caption={Versão em C- do programa de busca de valor (\texttt{code6\_find\_value.txt})}, label={cod:anexo_prog_find}]{../Compilador/output/Codigos_SO/code6_find_value/code6_find_value.txt}
+
+\section{Soma maior que um valor}
+\lstinputlisting[style=estiloCMinus, caption={Versão em C- do programa de soma maior que um valor (\texttt{code7\_sum\_greater\_than.txt})}, label={cod:anexo_prog_sum}]{../Compilador/output/Codigos_SO/code7_sum_greater_than/code7_sum_greater_than.txt}
+
+\section{Contagem de algarismos}
+\lstinputlisting[style=estiloCMinus, caption={Versão em C- do programa de contagem de algarismos (\texttt{code8\_algarism\_in\_number\_count.txt})}, label={cod:anexo_prog_digits}]{../Compilador/output/Codigos_SO/code8_algarism_in_number_count/code8_algarism_in_number_count.txt}
+
+\section{Verificação de número primo}
+\lstinputlisting[style=estiloCMinus, caption={Versão em C- do programa de verificação de número primo (\texttt{code9\_is\_prime.txt})}, label={cod:anexo_prog_prime}]{../Compilador/output/Codigos_SO/code9_is_prime/code9_is_prime.txt}
+
+\section{Conjectura de Collatz}
+\lstinputlisting[style=estiloCMinus, caption={Versão em C- do programa da conjectura de Collatz (\texttt{code10\_collatz\_conjecture.txt})}, label={cod:anexo_prog_collatz}]{../Compilador/output/Codigos_SO/code10_collatz_conjecture/code10_collatz_conjecture.txt}
 
 \end{anexosenv}
 
