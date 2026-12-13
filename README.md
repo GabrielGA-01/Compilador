@@ -77,9 +77,10 @@ Esse arquivo reúne os programas na ordem numérica e pode ser usado como entrad
 
 1. Compile o sistema operacional e os programas com `compilar_codigos_so.sh`.
 2. Utilize `all_codes_binary.txt` na memória de instruções definida em `Verilog/Memoria_Instrucoes.v`.
-3. Abra o projeto no Quartus.
-4. Compile e programe o arquivo de configuração no kit FPGA.
-5. Use os switches e os botões da placa para selecionar e controlar a execução.
+3. Recupere o projeto do Quartus extraindo a versão mais recente do arquivo `.qar` disponível na pasta `Processador-QAR`.
+4. Abra o projeto recuperado no Quartus.
+5. Compile e programe o arquivo de configuração no kit FPGA.
+6. Use os switches e os botões da placa para selecionar e controlar a execução.
 
 ## Escrever código C-
 
